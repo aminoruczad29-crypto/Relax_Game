@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11111b">
+<title>Relax Game — Oyun mağazası</title>
+<style>
+:root{--bg:#0d0e16;--panel:#171925;--panel2:#202336;--text:#f6f5ff;--muted:#a6a8bb;--purple:#9b7cff;--line:#303349;--green:#65d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#222044 0,#0d0e16 48%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:520px;margin:auto;min-height:100vh;padding-bottom:36px}
+header{padding:22px 18px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#10111beF;backdrop-filter:blur(12px);z-index:2}
+.logo{font-weight:900;letter-spacing:.5px;font-size:22px}.logo span{color:var(--purple)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}
+.cart{border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;padding:9px 12px}
+.hero{padding:27px 18px 18px}.eyebrow{color:#b7a6ff;font-size:12px;font-weight:700;letter-spacing:1.5px}.hero h1{font-size:31px;line-height:1.1;margin:10px 0}.hero p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.notice{margin:0 18px 20px;background:#241f3b;border:1px solid #514276;border-radius:14px;padding:12px 14px;color:#d9d0ff;font-size:12px;line-height:1.45}
+.section{padding:0 18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 13px}.section h2{font-size:18px;margin:0}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product{background:linear-gradient(150deg,#202337,#151723);border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0}
+.art{height:105px;border-radius:12px;background:linear-gradient(135deg,#35275d,#191d35);display:grid;place-items:center;font-size:42px;margin-bottom:12px}
+.product h3{font-size:15px;margin:0 0 5px}.desc{color:var(--muted);font-size:11px;min-height:30px}.price{font-weight:800;font-size:14px;margin:10px 0;color:#d8ceff}
+button{font:inherit;cursor:pointer}.order{width:100%;border:0;border-radius:11px;background:linear-gradient(90deg,#8d6bfa,#b18aff);color:#100e1b;font-weight:800;padding:11px 8px}
+.info{margin:23px 18px 0;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.info h3{margin:0 0 7px;font-size:15px}.info p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+footer{text-align:center;color:#777b91;font-size:11px;padding:22px 18px}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:5;padding:16px;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
+.modal{width:100%;max-width:490px;max-height:90vh;overflow:auto;background:#171925;border:1px solid var(--line);border-radius:20px;padding:18px}
+.modal-top{display:flex;justify-content:space-between;align-items:center}.modal h2{font-size:19px;margin:0}.close{background:#2b2e40;color:white;border:0;border-radius:9px;padding:7px 11px}
+label{display:block;font-size:12px;color:#d4d4e2;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#10121c;color:white;font:inherit;font-size:14px}
+textarea{min-height:68px;resize:vertical}.submit{margin-top:15px;width:100%;border:0;border-radius:12px;padding:13px;background:var(--green);color:#092016;font-weight:800}
+.hint{font-size:11px;color:var(--muted);line-height:1.45;margin-top:10px}.result{display:none;background:#123126;border:1px solid #28694f;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+@media(min-width:600px){.wrap{margin:25px auto;border:1px solid #292b3e;border-radius:24px;overflow:hidden;min-height:calc(100vh - 50px)}header{position:relative}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="logo">RELAX <span>GAME</span></div><div class="tag">YOUR GAMING MARKET</div></div>
+  <button class="cart" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Məhsullar ↓</button>
+</header>
+<section class="hero">
+  <div class="eyebrow">OYUN DÜNYASINA XOŞ GƏLMİSİN</div>
+  <h1>Oyun məhsulları<br>bir ünvanda.</h1>
+  <p>PUBG Mobile UC və oyun məhsulları üçün sifariş səhifəsi.</p>
+</section>
+<div class="notice">ℹ️ Bu, ilkin nümunə saytdır. Sifarişlər hələ heç yerə göndərilmir və ödəniş qəbul edilmir.</div>
+<section class="section" id="products">
+  <div class="section-head"><h2>Məhsullar</h2><small>Qiymətlər tezliklə</small></div>
+  <div class="grid">
+    <article class="product"><div class="art">🪙</div><h3>60 UC</h3><div class="desc">PUBG Mobile UC</div><div class="price">Qiymət əlavə olunacaq</div><button class="order" onclick="openOrder('60 UC')">Sifariş et</button></article>
+    <article class="product"><div class="art">💎</div><h3>325 UC</h3><div class="desc">PUBG Mobile UC</div><div class="price">Qiymət əlavə olunacaq</div><button class="order" onclick="openOrder('325 UC')">Sifariş et</button></article>
+    <article class="product"><div class="art">🎮</div><h3>660 UC</h3><div class="desc">PUBG Mobile UC</div><div class="price">Qiymət əlavə olunacaq</div><button class="order" onclick="openOrder('660 UC')">Sifariş et</button></article>
+    <article class="product"><div class="art">🎁</div><h3>Oyun hədiyyə kartı</h3><div class="desc">Mövcudluq və qiymət dəqiqləşdirilir</div><div class="price">Sorğu ilə</div><button class="order" onclick="openOrder('Oyun hədiyyə kartı')">Sorğu göndər</button></article>
+  </div>
+</section>
+<section class="info"><h3>Necə sifariş verilir?</h3><p>1. Məhsulu seç. 2. Oyun ID-ni və əlaqə üsulunu daxil et. 3. Sifariş məlumatını yoxla. Hazırkı demo sifarişləri yalnız bu səhifədə göstərir; satıcıya ötürmür.</p></section>
+<section class="info"><h3>Təhlükəsizlik</h3><p>Heç vaxt PUBG şifrənizi, təsdiq kodunuzu və ya bank kartınızın PIN/CVV məlumatını paylaşmayın. UC yalnız rəsmi və icazəli təchizatçıdan təmin edilməlidir.</p></section>
+<footer>© 2026 Relax Game · İlkin demo</footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+ <div class="modal">
+  <div class="modal-top"><h2 id="formTitle">Sifariş məlumatı</h2><button class="close" onclick="closeOrder()">Bağla</button></div>
+  <form id="orderForm">
+   <label for="product">Məhsul</label><input id="product" readonly>
+   <label for="gameid">PUBG oyun ID-si</label><input id="gameid" inputmode="numeric" placeholder="Oyun ID-ni yaz" required>
+   <label for="contact">Əlaqə üsulu (məsələn, Telegram istifadəçi adı)</label><input id="contact" placeholder="Əlaqə məlumatı" required>
+   <label for="note">Əlavə qeyd (istəyə bağlı)</label><textarea id="note" placeholder="Əlavə məlumat..."></textarea>
+   <button class="submit" type="submit">Sifariş xülasəsini göstər</button>
+   <div class="hint">Demo versiyadır: məlumatlar serverə göndərilmir və saxlanılmır. Real sifariş qəbul etməzdən əvvəl təhlükəsiz sifariş sistemi və məxfilik qaydaları qurulmalıdır.</div>
+   <div class="result" id="result" aria-live="polite"></div>
+  </form>
+ </div>
+</div>
+<script>
+function openOrder(name){document.getElementById('product').value=name;document.getElementById('result').style.display='none';document.getElementById('overlay').classList.add('show')}
+function closeOrder(){document.getElementById('overlay').classList.remove('show')}
+document.getElementById('orderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const p=document.getElementById('product').value;
+ const id=document.getElementById('gameid').value.trim();
+ const c=document.getElementById('contact').value.trim();
+ const n=document.getElementById('note').value.trim();
+ document.getElementById('result').textContent='SİFARİŞ XÜLASI\\nMəhsul: '+p+'\\nPUBG ID: '+id+'\\nƏlaqə: '+c+(n?'\\nQeyd: '+n:'')+'\\n\\nBu yalnız demo xülasəsidir. Heç yerə göndərilməyib.';
+ document.getElementById('result').style.display='block';
+});
+document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeOrder()});
+</script>
+</body>
+</html>
